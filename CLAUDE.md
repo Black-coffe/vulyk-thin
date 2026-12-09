@@ -7,8 +7,7 @@ another family -> local ship. Instructions first; scripts only where a guarantee
 - What ships to a project: at most 1,500 lines of instructions and scripts, at most 6 scripts.
 - Tests and repo-only checks: their own cap, 500 lines.
 - Mechanical checks (hooks) exist only for: secret leaks, loss of uncommitted work, publishing without the
-  owner's word. Every other correction becomes a rule: a `.claude/rules/*.md` file with `paths:`, or a line in
-  one always-loaded rules file with its own line cap. A project that wants a check keeps it in its own tests.
+  owner's word. A project that wants a check keeps it in its own tests.
 - Do not port the old VULYK machinery (cycle.sh state machine, councils with sealed receipts, installer merges,
   telemetry). Read the old code for ideas only.
 

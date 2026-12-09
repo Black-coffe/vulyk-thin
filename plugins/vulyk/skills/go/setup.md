@@ -31,7 +31,7 @@ own data stays as it is: `docs/specs/`, `docs/defects/`, `memory/`, and everythi
    section or the file and its `@` line, and add the block in step 3. Lines about removed machinery (`/vulyk-*`
    commands, librarian, defect hooks, `scripts/`) go to the owner to delete or reword; `memory/` is now an archive.
 5. Remove `.claude/vulyk-manifest`, `.claude/vulyk-commit`, `.claude/vulyk-setup` and `.claude/state.json`
-   if present. `docs/defects/` cards stay; turning them into rules is a later, separate step.
+   if present. `docs/defects/` cards stay as they are.
 
 ## 3. CLAUDE.md block
 
@@ -47,10 +47,6 @@ Add or replace only the block between the two marker lines:
 - Publishing (push, tag, release, deploy) only on the owner's explicit word, each step named.
 - Never discard uncommitted work: no `git reset --hard`, `git checkout -- .`, `git clean -f` or
   `git stash drop` on changes that are not committed elsewhere. Ask.
-- When the owner corrects your work and says why, record the lesson as a rule: a line in
-  `.claude/rules/lessons.md` (at most 60 lines; merge or drop old lines to stay under), or a
-  `.claude/rules/<topic>.md` with `paths:` when it applies to certain files. No new hooks or scripts for it:
-  a check the project wants goes into its own tests.
 <!-- vulyk:end -->
 ```
 
@@ -74,7 +70,6 @@ Collaborators who clone the project get the marketplace once they trust the fold
 `claude plugin install vulyk@vulyk-thin --scope project` once; say so to the owner in a shared repository.
 `autoUpdate` brings new versions by itself, with a "Plugin updated · Run /reload-plugins" notice.
 
-- `.claude/rules/lessons.md`: create with the line `# Lessons`, if missing.
 - `.claude/vulyk-version`: `thin <version>`, the version `claude plugin list` shows for `vulyk@vulyk-thin`.
 
 ## 5. Commit
