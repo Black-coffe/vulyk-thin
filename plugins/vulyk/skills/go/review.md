@@ -33,8 +33,8 @@ Never pass plan.md, story text, your summary of the work, or your opinion of it.
 code against the owner's asks; what you believe about the code is what it checks. Do not edit files while it
 runs.
 
-The reviewer runs on Fable, a different family from the Opus builder. If Fable is unavailable (a usage limit
-or an error), stop and tell the owner. Never review with the builder's model instead.
+The reviewer runs on Fable, a different family from the Opus builder. If Fable is unavailable (a usage limit,
+an error or a safety refusal), stop and tell the owner. Never review with the builder's model instead.
 
 ## 3. Record and act
 
@@ -46,9 +46,9 @@ only the spec directory, so the head stays reviewed.
 
 - PASS: tell the owner, quote any minor findings, and go on to `ship.md`.
 - BLOCK in round 2 or later: ask the owner first (step 1); fix only on "one more round".
-- BLOCK: dispatch one `vulyk:builder` with the brief and plan paths, the test command, and `findings: round
-  <n>` followed by the round's major findings and its "not delivered" or "partly" ask lines, verbatim. It
-  turns each finding's test into the red test, fixes, commits, and reports. Read only its report, then check
-  the tree is clean as in `build.md`. A `DISPUTED` finding: write why under the round and ask the owner with
-  `AskUserQuestion`. "Fix it": dispatch the builder again with the owner's words as final. "Keep the code":
-  record their words; that finding is left out of later `open findings`. Then run the next round.
+- BLOCK: dispatch one `vulyk:builder` with `effort: high`, the brief and plan paths, the test command, and
+  `findings: round <n>` followed by the round's major findings and its "not delivered" or "partly" ask lines,
+  verbatim. It turns each finding's test into the red test, fixes, commits, and reports. Read only its report,
+  then check the tree is clean as in `build.md`. A `DISPUTED` finding: write why under the round and ask the
+  owner with `AskUserQuestion`. "Fix it": dispatch the builder again with the owner's words as final. "Keep
+  the code": record their words; that finding is left out of later `open findings`. Then run the next round.

@@ -38,17 +38,17 @@ private URLs with `[REDACTED]`. Every later step traces back to `## Asks`.
 ## 3. Recon
 
 This session carries everything it reads into every later call of the spec, so recon goes to agents: at most
-two `Explore` agents in one message, each with `model: opus`, the brief's path and its own questions; one
-follow-up agent when a report leaves open something the plan depends on. When the brief names the files and the
-change looks like a few hundred lines or less, one agent covers it all. Between them they cover the files the
-change touches and their tests, siblings that follow the same pattern, docs that describe the behaviour, the
-command that runs the tests, how the change goes live (below), and the external facts the plan rests on
-(prices, API behaviour: current official docs plus a second source). Each report gives `file:line` or a URL
-with its date, short quotes, at most about 1,500 words, never whole files, and what it did not read or could
-not confirm; an unconfirmed fact goes into the plan's Assumptions marked unverified. Yourself open, by any
-tool (`cat` and web fetches included), only `CLAUDE.md`, `.claude/rules/` and line ranges a report cited. Run
-the test command once and keep the last lines of its output: every story's `check:` must be a command that
-runs today.
+two `Explore` agents in one message, each with `model: opus`, `effort: medium` (without it they take this
+session's level), the brief's path and its own questions; one follow-up agent when a report leaves open
+something the plan depends on. When the brief names the files and the change looks like a few hundred lines or
+less, one agent covers it all. Between them they cover the files the change touches and their tests, siblings
+that follow the same pattern, docs that describe the behaviour, the command that runs the tests, how the
+change goes live (below), and the external facts the plan rests on (prices, API behaviour: current official
+docs plus a second source). Each report gives `file:line` or a URL with its date, short quotes, at most about
+1,500 words, never whole files, and what it did not read or could not confirm; an unconfirmed fact goes into
+the plan's Assumptions marked unverified. Yourself open, by any tool (`cat` and web fetches included), only
+`CLAUDE.md`, `.claude/rules/` and line ranges a report cited. Run the test command once and keep the last
+lines of its output: every story's `check:` must be a command that runs today.
 
 How the change goes live once it is merged: a scheduled run, CI, a deploy or an autorun that takes the
 default branch. When the merge itself would run something live, paid or outward-facing that the brief keeps for

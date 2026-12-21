@@ -59,9 +59,15 @@ Merge into `.claude/settings.json`, keeping every existing key and rule:
   "extraKnownMarketplaces": {
     "vulyk-thin": { "source": { "source": "github", "repo": "Black-coffe/vulyk-thin" }, "autoUpdate": true }
   },
-  "enabledPlugins": { "vulyk@vulyk-thin": true }
+  "enabledPlugins": { "vulyk@vulyk-thin": true },
+  "switchModelsOnFlag": false
 }
 ```
+
+`switchModelsOnFlag: false`: when a safety classifier flags a request, Claude Code otherwise re-runs it on
+another model by itself, and for the Fable reviewer that is usually an Opus, the builder's family. With it the
+reviewer fails visibly instead. Tell the owner it covers the whole project and everyone in it: any flagged
+agent fails, an interactive session asks before it switches, and a `claude -p` run ends with an error.
 
 Do not add `Bash(...)` or `PowerShell(...)` permission rules: on Windows, Claude Code turns the PowerShell
 tool off when a deny rule names Bash and no rule names PowerShell. Publishing is guarded by the plugin's hook.
